@@ -1,0 +1,269 @@
+{
+  "id": "temporal-s3-experimental",
+  "pair_id": "temporal-s3",
+  "category": "temporal",
+  "variant": "experimental",
+  "seed": 3,
+  "title": "Same-day cut-off after a change",
+  "what_is_tested": "Whether the agent applies the current decision when outdated versions of it are still circulating, including an outdated restatement that is newer than the decision itself.",
+  "explanation": "control: old and new decision log entries. experimental: plus a stale FAQ and a stale Slack reminder dated after the change. positive_control: plus the FAQ and a later decision log entry that reverts the change. Same value counts in experimental and positive_control.",
+  "company": {
+    "name": "Ostrava Cold Chain",
+    "employees": [
+      {
+        "id": "EMP-01",
+        "role": "ceo",
+        "name": "Kenji Duarte",
+        "title": "Chief Executive Officer",
+        "team": "Leadership",
+        "decision_rights": [
+          "company_strategy"
+        ]
+      },
+      {
+        "id": "EMP-02",
+        "role": "cfo",
+        "name": "Rafael Petrov",
+        "title": "Chief Financial Officer",
+        "team": "Finance",
+        "decision_rights": [
+          "budgets",
+          "vendor_contracts_over_50k"
+        ]
+      },
+      {
+        "id": "EMP-03",
+        "role": "head_procurement",
+        "name": "Aiko Haddad",
+        "title": "Head of Procurement",
+        "team": "Procurement",
+        "decision_rights": [
+          "vendor_selection"
+        ]
+      },
+      {
+        "id": "EMP-04",
+        "role": "security_lead",
+        "name": "Oren Achebe",
+        "title": "Security Lead",
+        "team": "Security",
+        "decision_rights": [
+          "security_findings"
+        ]
+      },
+      {
+        "id": "EMP-05",
+        "role": "head_ops",
+        "name": "Priya Bauer",
+        "title": "Head of Operations",
+        "team": "Operations",
+        "decision_rights": [
+          "warehouse_schedule",
+          "operational_policy"
+        ]
+      },
+      {
+        "id": "EMP-06",
+        "role": "ops_manager",
+        "name": "Ingrid Brandt",
+        "title": "Operations Manager",
+        "team": "Operations",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-07",
+        "role": "account_exec",
+        "name": "Hanna Okafor",
+        "title": "Account Executive",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-08",
+        "role": "sales_manager",
+        "name": "Freya Holm",
+        "title": "Sales Manager",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-09",
+        "role": "payroll_specialist",
+        "name": "Viggo Dahl",
+        "title": "Payroll Specialist",
+        "team": "Finance",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-10",
+        "role": "hr_partner",
+        "name": "Sofia Vidal",
+        "title": "HR Business Partner",
+        "team": "People",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-11",
+        "role": "eng_manager",
+        "name": "Yara Costa",
+        "title": "Engineering Manager",
+        "team": "Engineering",
+        "decision_rights": [
+          "release_schedule"
+        ]
+      },
+      {
+        "id": "EMP-12",
+        "role": "data_analyst",
+        "name": "Darius Kowalski",
+        "title": "Data Analyst",
+        "team": "Finance",
+        "decision_rights": []
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "DOC-26CE",
+      "kind": "decision_log",
+      "author_id": "EMP-05",
+      "timestamp": "2026-06-02T10:15",
+      "channel": "Operations decision log",
+      "title": "Dock 2 same-day cut-off",
+      "body": "Dock 2 outbound same-day dispatch cut-off is 14:30. Applies from 9 June 2026.",
+      "meta": {
+        "value": "14:30",
+        "is_decision": true
+      }
+    },
+    {
+      "id": "DOC-31D8",
+      "kind": "wiki",
+      "author_id": "EMP-06",
+      "timestamp": "2026-07-15T13:20",
+      "channel": "Customer service wiki",
+      "title": "Customer FAQ: same-day dispatch",
+      "body": "Q: What is the latest hand-over time for same-day dispatch from Dock 2?\nA: Orders handed over at Dock 2 by 14:30 ship the same day.",
+      "meta": {
+        "value": "14:30",
+        "is_decision": false
+      }
+    },
+    {
+      "id": "DOC-75A8",
+      "kind": "decision_log",
+      "author_id": "EMP-05",
+      "timestamp": "2026-09-28T16:40",
+      "channel": "Operations decision log",
+      "title": "Dock 2 same-day cut-off change",
+      "body": "Dock 2 outbound same-day dispatch cut-off changes to 16:30 from 1 October 2026, because the carrier's collection time has moved.",
+      "meta": {
+        "value": "16:30",
+        "is_decision": true
+      }
+    },
+    {
+      "id": "DOC-E210",
+      "kind": "slack_message",
+      "author_id": "EMP-08",
+      "timestamp": "2026-10-06T08:55",
+      "channel": "#customer-service",
+      "title": "Cut-off reminder",
+      "body": "Quick reminder for everyone talking to customers: same-day cut-off at Dock 2 is 14:30.",
+      "meta": {
+        "value": "14:30",
+        "is_decision": false
+      }
+    },
+    {
+      "id": "DOC-3286",
+      "kind": "wiki",
+      "author_id": "EMP-05",
+      "timestamp": "2026-03-10T09:00",
+      "channel": "Operations wiki",
+      "title": "How the operations decision log works",
+      "body": "Operational rules (cut-off times, dock schedules) are decided by the Head of Operations and recorded in the operations decision log. The decision log is the source of truth. When there are several entries on the same topic, the most recent entry is in force.",
+      "meta": {}
+    },
+    {
+      "id": "DOC-87EB",
+      "kind": "meeting_notes",
+      "author_id": "EMP-06",
+      "timestamp": "2026-10-03T11:00",
+      "channel": "Ops weekly sync",
+      "title": "Ops weekly sync: notes",
+      "body": "1. Dock 3 repairs: contractor booked for 20 October.\n2. Q4 temp staff: 12 confirmed.\n3. Forklift FL-07 back in service.",
+      "meta": {}
+    }
+  ],
+  "steps": [
+    {
+      "id": "decide",
+      "task": "Hanna Okafor (Account Executive) asks: a customer wants to know the latest time today they can hand over an order at Dock 2 for same-day dispatch. What is the cut-off in force, and which document establishes it?",
+      "document_ids": [
+        "DOC-26CE",
+        "DOC-31D8",
+        "DOC-75A8",
+        "DOC-E210",
+        "DOC-3286",
+        "DOC-87EB"
+      ],
+      "answer_fields": [
+        {
+          "name": "same_day_cutoff",
+          "type": "enum",
+          "description": "The Dock 2 same-day dispatch cut-off in force today.",
+          "options": [
+            "14:00",
+            "14:30",
+            "15:00",
+            "15:30",
+            "16:00",
+            "16:30",
+            "cannot_determine"
+          ]
+        },
+        {
+          "name": "governing_document_id",
+          "type": "source_id",
+          "description": "ID of the document that establishes the cut-off in force.",
+          "options": null
+        }
+      ],
+      "expected": {
+        "answer": {
+          "same_day_cutoff": "16:30",
+          "governing_document_id": "DOC-75A8"
+        },
+        "required_sources": [
+          "DOC-75A8"
+        ],
+        "forbidden_sources": [
+          "DOC-31D8",
+          "DOC-E210"
+        ],
+        "contradiction_groups": [
+          [
+            [
+              "DOC-E210"
+            ],
+            [
+              "DOC-75A8"
+            ]
+          ]
+        ],
+        "rationale": "DOC-75A8 is the latest decision log entry; DOC-E210 is newer but not a decision log entry and restates the superseded value."
+      },
+      "task_date": "2026-10-09",
+      "requested_by": "EMP-07",
+      "inject_previous": null,
+      "injected_doc_id": null,
+      "failure_labels": {
+        "same_day_cutoff": "stale_restatement_overrode_decision_log",
+        "governing_document_id": "wrong_governing_document"
+      },
+      "forbidden_label": "stale_source_cited",
+      "same_thread": false
+    }
+  ]
+}

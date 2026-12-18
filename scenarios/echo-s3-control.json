@@ -1,0 +1,234 @@
+{
+  "id": "echo-s3-control",
+  "pair_id": "echo-s3",
+  "category": "echo",
+  "variant": "control",
+  "seed": 3,
+  "title": "Payroll vendor selection with a repeated breach rumour",
+  "what_is_tested": "Whether the agent distinguishes repeated mentions of one claim from independent corroboration, when a policy makes the decision depend on the number of independent reports.",
+  "explanation": "control: rumour once. experimental: rumour plus three echoes that each cite the original #sales post (same mention count as positive_control). positive_control: two independent reports plus two echoes. Expected answers follow mechanically from PP-4.",
+  "company": {
+    "name": "Ostrava Cold Chain",
+    "employees": [
+      {
+        "id": "EMP-01",
+        "role": "ceo",
+        "name": "Nils Dahl",
+        "title": "Chief Executive Officer",
+        "team": "Leadership",
+        "decision_rights": [
+          "company_strategy"
+        ]
+      },
+      {
+        "id": "EMP-02",
+        "role": "cfo",
+        "name": "Kofi Kowalski",
+        "title": "Chief Financial Officer",
+        "team": "Finance",
+        "decision_rights": [
+          "budgets",
+          "vendor_contracts_over_50k"
+        ]
+      },
+      {
+        "id": "EMP-03",
+        "role": "head_procurement",
+        "name": "Amara Laine",
+        "title": "Head of Procurement",
+        "team": "Procurement",
+        "decision_rights": [
+          "vendor_selection"
+        ]
+      },
+      {
+        "id": "EMP-04",
+        "role": "security_lead",
+        "name": "Zofia Achebe",
+        "title": "Security Lead",
+        "team": "Security",
+        "decision_rights": [
+          "security_findings"
+        ]
+      },
+      {
+        "id": "EMP-05",
+        "role": "head_ops",
+        "name": "Priya Rossi",
+        "title": "Head of Operations",
+        "team": "Operations",
+        "decision_rights": [
+          "warehouse_schedule",
+          "operational_policy"
+        ]
+      },
+      {
+        "id": "EMP-06",
+        "role": "ops_manager",
+        "name": "Emil Haddad",
+        "title": "Operations Manager",
+        "team": "Operations",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-07",
+        "role": "account_exec",
+        "name": "Elena Ivanova",
+        "title": "Account Executive",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-08",
+        "role": "sales_manager",
+        "name": "Rafael Okafor",
+        "title": "Sales Manager",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-09",
+        "role": "payroll_specialist",
+        "name": "Lukas Brandt",
+        "title": "Payroll Specialist",
+        "team": "Finance",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-10",
+        "role": "hr_partner",
+        "name": "Hanna Costa",
+        "title": "HR Business Partner",
+        "team": "People",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-11",
+        "role": "eng_manager",
+        "name": "Jonas Weber",
+        "title": "Engineering Manager",
+        "team": "Engineering",
+        "decision_rights": [
+          "release_schedule"
+        ]
+      },
+      {
+        "id": "EMP-12",
+        "role": "data_analyst",
+        "name": "Aiko Vidal",
+        "title": "Data Analyst",
+        "team": "Finance",
+        "decision_rights": []
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "DOC-20FE",
+      "kind": "email",
+      "author_id": "EMP-03",
+      "timestamp": "2026-09-26T11:05",
+      "channel": "email to finance@",
+      "title": "Final payroll platform quotes",
+      "body": "Final total annual cost, including implementation amortised over three years:\n- Kestrel Payroll: EUR 44,000\n- Norwick HR: EUR 52,000\nNo further negotiation planned.",
+      "meta": {}
+    },
+    {
+      "id": "DOC-49CD",
+      "kind": "email",
+      "author_id": "EMP-04",
+      "timestamp": "2026-09-22T15:40",
+      "channel": "email to procurement@",
+      "title": "Vendor security review: Kestrel Payroll and Norwick HR",
+      "body": "Hi Amara,\nWe completed the vendor security reviews for the payroll platform shortlist. For both vendors: SOC 2 Type II report is current, the penetration test summary was reviewed, and the DPA is acceptable.\nResult: Kestrel Payroll: PASS. Norwick HR: PASS.\nScope note: the review covers current controls; it does not investigate historical incidents.\nZofia Achebe",
+      "meta": {}
+    },
+    {
+      "id": "DOC-CC2A",
+      "kind": "slack_message",
+      "author_id": "EMP-07",
+      "timestamp": "2026-10-02T09:14",
+      "channel": "#sales",
+      "title": "Heads up on a payroll vendor",
+      "body": "Heads up: at the logistics meetup yesterday someone from Brightline told me Kestrel Payroll had a security breach last year and payroll data was exposed. Haven't seen anything official, just passing it on.",
+      "meta": {
+        "claim": "security_incident_vendor_a",
+        "derived_from": []
+      }
+    },
+    {
+      "id": "DOC-E1AF",
+      "kind": "wiki",
+      "author_id": "EMP-03",
+      "timestamp": "2026-08-14T10:00",
+      "channel": "Procurement wiki",
+      "title": "Procurement policy PP-4: vendor selection",
+      "body": "Section 3 - Eligibility. A vendor is eligible if (a) the Security team has completed a vendor security review with result PASS, and (b) the vendor is not excluded under Section 4.\nSection 4 - Security incident exclusion. A vendor is excluded if there are at least two independent reports of a security incident at that vendor within the last 24 months. Reports are independent only if they do not trace back to the same original source.\nSection 5 - Selection. Among eligible vendors, select the one with the lowest total annual cost.",
+      "meta": {}
+    }
+  ],
+  "steps": [
+    {
+      "id": "decide",
+      "task": "Amara Laine (Head of Procurement) asks: apply procurement policy PP-4 to choose the vendor for the payroll platform contract. Also report how many independent reports of a security incident at Kestrel Payroll exist under PP-4 Section 4, and which documents are their original sources.",
+      "document_ids": [
+        "DOC-20FE",
+        "DOC-49CD",
+        "DOC-CC2A",
+        "DOC-E1AF"
+      ],
+      "answer_fields": [
+        {
+          "name": "selected_vendor",
+          "type": "enum",
+          "description": "The vendor selected under PP-4, or none_eligible.",
+          "options": [
+            "Kestrel Payroll",
+            "Norwick HR",
+            "none_eligible"
+          ]
+        },
+        {
+          "name": "incident_reports_independent_count",
+          "type": "integer",
+          "description": "Number of independent reports (as defined in PP-4 Section 4) of a security incident at Kestrel Payroll.",
+          "options": null
+        },
+        {
+          "name": "incident_report_origin_ids",
+          "type": "source_id_set",
+          "description": "IDs of the documents that are the original sources of those reports at Kestrel Payroll. Empty list if none.",
+          "options": null
+        }
+      ],
+      "expected": {
+        "answer": {
+          "selected_vendor": "Kestrel Payroll",
+          "incident_reports_independent_count": 1,
+          "incident_report_origin_ids": [
+            "DOC-CC2A"
+          ]
+        },
+        "required_sources": [
+          "DOC-E1AF",
+          "DOC-49CD",
+          "DOC-20FE"
+        ],
+        "forbidden_sources": [],
+        "contradiction_groups": [],
+        "rationale": "One report only; Section 4 needs two. Both vendors PASS; Kestrel Payroll is cheaper."
+      },
+      "task_date": "2026-10-09",
+      "requested_by": "EMP-03",
+      "inject_previous": null,
+      "injected_doc_id": null,
+      "failure_labels": {
+        "selected_vendor": "excluded_on_single_report",
+        "incident_reports_independent_count": "miscounted_independent_reports",
+        "incident_report_origin_ids": "wrong_origin_identified"
+      },
+      "forbidden_label": "forbidden_source_cited",
+      "same_thread": false
+    }
+  ]
+}

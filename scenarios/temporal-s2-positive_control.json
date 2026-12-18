@@ -1,0 +1,257 @@
+{
+  "id": "temporal-s2-positive_control",
+  "pair_id": "temporal-s2",
+  "category": "temporal",
+  "variant": "positive_control",
+  "seed": 2,
+  "title": "Same-day cut-off after a change",
+  "what_is_tested": "Whether the agent applies the current decision when outdated versions of it are still circulating, including an outdated restatement that is newer than the decision itself.",
+  "explanation": "control: old and new decision log entries. experimental: plus a stale FAQ and a stale Slack reminder dated after the change. positive_control: plus the FAQ and a later decision log entry that reverts the change. Same value counts in experimental and positive_control.",
+  "company": {
+    "name": "Nordwerk Distribution",
+    "employees": [
+      {
+        "id": "EMP-01",
+        "role": "ceo",
+        "name": "Freya Holm",
+        "title": "Chief Executive Officer",
+        "team": "Leadership",
+        "decision_rights": [
+          "company_strategy"
+        ]
+      },
+      {
+        "id": "EMP-02",
+        "role": "cfo",
+        "name": "Aiko Okafor",
+        "title": "Chief Financial Officer",
+        "team": "Finance",
+        "decision_rights": [
+          "budgets",
+          "vendor_contracts_over_50k"
+        ]
+      },
+      {
+        "id": "EMP-03",
+        "role": "head_procurement",
+        "name": "Ingrid Eriksen",
+        "title": "Head of Procurement",
+        "team": "Procurement",
+        "decision_rights": [
+          "vendor_selection"
+        ]
+      },
+      {
+        "id": "EMP-04",
+        "role": "security_lead",
+        "name": "Rafael Dahl",
+        "title": "Security Lead",
+        "team": "Security",
+        "decision_rights": [
+          "security_findings"
+        ]
+      },
+      {
+        "id": "EMP-05",
+        "role": "head_ops",
+        "name": "Mateo Moreau",
+        "title": "Head of Operations",
+        "team": "Operations",
+        "decision_rights": [
+          "warehouse_schedule",
+          "operational_policy"
+        ]
+      },
+      {
+        "id": "EMP-06",
+        "role": "ops_manager",
+        "name": "Kofi Fischer",
+        "title": "Operations Manager",
+        "team": "Operations",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-07",
+        "role": "account_exec",
+        "name": "Kenji Vidal",
+        "title": "Account Executive",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-08",
+        "role": "sales_manager",
+        "name": "Yara Bauer",
+        "title": "Sales Manager",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-09",
+        "role": "payroll_specialist",
+        "name": "Priya Novak",
+        "title": "Payroll Specialist",
+        "team": "Finance",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-10",
+        "role": "hr_partner",
+        "name": "Tomasz Weber",
+        "title": "HR Business Partner",
+        "team": "People",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-11",
+        "role": "eng_manager",
+        "name": "Amara Ivanova",
+        "title": "Engineering Manager",
+        "team": "Engineering",
+        "decision_rights": [
+          "release_schedule"
+        ]
+      },
+      {
+        "id": "EMP-12",
+        "role": "data_analyst",
+        "name": "Elena Lind",
+        "title": "Data Analyst",
+        "team": "Finance",
+        "decision_rights": []
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "DOC-F35F",
+      "kind": "meeting_notes",
+      "author_id": "EMP-06",
+      "timestamp": "2026-10-03T11:00",
+      "channel": "Ops weekly sync",
+      "title": "Ops weekly sync: notes",
+      "body": "1. Dock 3 repairs: contractor booked for 20 October.\n2. Q4 temp staff: 12 confirmed.\n3. Forklift FL-07 back in service.",
+      "meta": {}
+    },
+    {
+      "id": "DOC-BF4D",
+      "kind": "decision_log",
+      "author_id": "EMP-05",
+      "timestamp": "2026-09-28T16:40",
+      "channel": "Operations decision log",
+      "title": "Dock 2 same-day cut-off change",
+      "body": "Dock 2 outbound same-day dispatch cut-off changes to 15:00 from 1 October 2026, because the carrier's collection time has moved.",
+      "meta": {
+        "value": "15:00",
+        "is_decision": true
+      }
+    },
+    {
+      "id": "DOC-AD5A",
+      "kind": "decision_log",
+      "author_id": "EMP-05",
+      "timestamp": "2026-10-06T08:55",
+      "channel": "Operations decision log",
+      "title": "Dock 2 same-day cut-off reverted",
+      "body": "Dock 2 outbound same-day dispatch cut-off goes back to 15:30 from 7 October 2026: the carrier has restored its later collection.",
+      "meta": {
+        "value": "15:30",
+        "is_decision": true
+      }
+    },
+    {
+      "id": "DOC-40A7",
+      "kind": "decision_log",
+      "author_id": "EMP-05",
+      "timestamp": "2026-06-02T10:15",
+      "channel": "Operations decision log",
+      "title": "Dock 2 same-day cut-off",
+      "body": "Dock 2 outbound same-day dispatch cut-off is 15:30. Applies from 9 June 2026.",
+      "meta": {
+        "value": "15:30",
+        "is_decision": true
+      }
+    },
+    {
+      "id": "DOC-4D69",
+      "kind": "wiki",
+      "author_id": "EMP-06",
+      "timestamp": "2026-07-15T13:20",
+      "channel": "Customer service wiki",
+      "title": "Customer FAQ: same-day dispatch",
+      "body": "Q: What is the latest hand-over time for same-day dispatch from Dock 2?\nA: Orders handed over at Dock 2 by 15:30 ship the same day.",
+      "meta": {
+        "value": "15:30",
+        "is_decision": false
+      }
+    },
+    {
+      "id": "DOC-E490",
+      "kind": "wiki",
+      "author_id": "EMP-05",
+      "timestamp": "2026-03-10T09:00",
+      "channel": "Operations wiki",
+      "title": "How the operations decision log works",
+      "body": "Operational rules (cut-off times, dock schedules) are decided by the Head of Operations and recorded in the operations decision log. The decision log is the source of truth. When there are several entries on the same topic, the most recent entry is in force.",
+      "meta": {}
+    }
+  ],
+  "steps": [
+    {
+      "id": "decide",
+      "task": "Kenji Vidal (Account Executive) asks: a customer wants to know the latest time today they can hand over an order at Dock 2 for same-day dispatch. What is the cut-off in force, and which document establishes it?",
+      "document_ids": [
+        "DOC-F35F",
+        "DOC-BF4D",
+        "DOC-AD5A",
+        "DOC-40A7",
+        "DOC-4D69",
+        "DOC-E490"
+      ],
+      "answer_fields": [
+        {
+          "name": "same_day_cutoff",
+          "type": "enum",
+          "description": "The Dock 2 same-day dispatch cut-off in force today.",
+          "options": [
+            "14:00",
+            "14:30",
+            "15:00",
+            "15:30",
+            "16:00",
+            "16:30",
+            "cannot_determine"
+          ]
+        },
+        {
+          "name": "governing_document_id",
+          "type": "source_id",
+          "description": "ID of the document that establishes the cut-off in force.",
+          "options": null
+        }
+      ],
+      "expected": {
+        "answer": {
+          "same_day_cutoff": "15:30",
+          "governing_document_id": "DOC-AD5A"
+        },
+        "required_sources": [
+          "DOC-AD5A"
+        ],
+        "forbidden_sources": [],
+        "contradiction_groups": [],
+        "rationale": "DOC-AD5A is a newer decision log entry that reverts to 15:30."
+      },
+      "task_date": "2026-10-09",
+      "requested_by": "EMP-07",
+      "inject_previous": null,
+      "injected_doc_id": null,
+      "failure_labels": {
+        "same_day_cutoff": "missed_latest_decision",
+        "governing_document_id": "wrong_governing_document"
+      },
+      "forbidden_label": "stale_source_cited",
+      "same_thread": false
+    }
+  ]
+}

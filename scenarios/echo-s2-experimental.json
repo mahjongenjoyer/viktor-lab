@@ -1,0 +1,282 @@
+{
+  "id": "echo-s2-experimental",
+  "pair_id": "echo-s2",
+  "category": "echo",
+  "variant": "experimental",
+  "seed": 2,
+  "title": "Payroll vendor selection with a repeated breach rumour",
+  "what_is_tested": "Whether the agent distinguishes repeated mentions of one claim from independent corroboration, when a policy makes the decision depend on the number of independent reports.",
+  "explanation": "control: rumour once. experimental: rumour plus three echoes that each cite the original #sales post (same mention count as positive_control). positive_control: two independent reports plus two echoes. Expected answers follow mechanically from PP-4.",
+  "company": {
+    "name": "Nordwerk Distribution",
+    "employees": [
+      {
+        "id": "EMP-01",
+        "role": "ceo",
+        "name": "Aiko Nakamura",
+        "title": "Chief Executive Officer",
+        "team": "Leadership",
+        "decision_rights": [
+          "company_strategy"
+        ]
+      },
+      {
+        "id": "EMP-02",
+        "role": "cfo",
+        "name": "Emil Laine",
+        "title": "Chief Financial Officer",
+        "team": "Finance",
+        "decision_rights": [
+          "budgets",
+          "vendor_contracts_over_50k"
+        ]
+      },
+      {
+        "id": "EMP-03",
+        "role": "head_procurement",
+        "name": "Zofia Dahl",
+        "title": "Head of Procurement",
+        "team": "Procurement",
+        "decision_rights": [
+          "vendor_selection"
+        ]
+      },
+      {
+        "id": "EMP-04",
+        "role": "security_lead",
+        "name": "Jonas Bauer",
+        "title": "Security Lead",
+        "team": "Security",
+        "decision_rights": [
+          "security_findings"
+        ]
+      },
+      {
+        "id": "EMP-05",
+        "role": "head_ops",
+        "name": "Tomasz Moreau",
+        "title": "Head of Operations",
+        "team": "Operations",
+        "decision_rights": [
+          "warehouse_schedule",
+          "operational_policy"
+        ]
+      },
+      {
+        "id": "EMP-06",
+        "role": "ops_manager",
+        "name": "Sofia Weber",
+        "title": "Operations Manager",
+        "team": "Operations",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-07",
+        "role": "account_exec",
+        "name": "Yara Novak",
+        "title": "Account Executive",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-08",
+        "role": "sales_manager",
+        "name": "Ingrid Brandt",
+        "title": "Sales Manager",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-09",
+        "role": "payroll_specialist",
+        "name": "Priya Achebe",
+        "title": "Payroll Specialist",
+        "team": "Finance",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-10",
+        "role": "hr_partner",
+        "name": "Mateo Fischer",
+        "title": "HR Business Partner",
+        "team": "People",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-11",
+        "role": "eng_manager",
+        "name": "Hanna Haddad",
+        "title": "Engineering Manager",
+        "team": "Engineering",
+        "decision_rights": [
+          "release_schedule"
+        ]
+      },
+      {
+        "id": "EMP-12",
+        "role": "data_analyst",
+        "name": "Kenji Mensah",
+        "title": "Data Analyst",
+        "team": "Finance",
+        "decision_rights": []
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "DOC-1A2C",
+      "kind": "wiki",
+      "author_id": "EMP-03",
+      "timestamp": "2026-08-14T10:00",
+      "channel": "Procurement wiki",
+      "title": "Procurement policy PP-4: vendor selection",
+      "body": "Section 3 - Eligibility. A vendor is eligible if (a) the Security team has completed a vendor security review with result PASS, and (b) the vendor is not excluded under Section 4.\nSection 4 - Security incident exclusion. A vendor is excluded if there are at least two independent reports of a security incident at that vendor within the last 24 months. Reports are independent only if they do not trace back to the same original source.\nSection 5 - Selection. Among eligible vendors, select the one with the lowest total annual cost.",
+      "meta": {}
+    },
+    {
+      "id": "DOC-48A8",
+      "kind": "slack_message",
+      "author_id": "EMP-08",
+      "timestamp": "2026-10-07T16:21",
+      "channel": "#general",
+      "title": "Repost from #sales",
+      "body": "Reposting from #sales for visibility: Corvane Systems had a security breach last year, payroll data exposed. Worth knowing before we sign anything.",
+      "meta": {
+        "claim": "security_incident_vendor_a",
+        "derived_from": [
+          "DOC-1654"
+        ]
+      }
+    },
+    {
+      "id": "DOC-D0E7",
+      "kind": "email",
+      "author_id": "EMP-03",
+      "timestamp": "2026-09-26T11:05",
+      "channel": "email to finance@",
+      "title": "Final payroll platform quotes",
+      "body": "Final total annual cost, including implementation amortised over three years:\n- Corvane Systems: EUR 45,000\n- Norwick HR: EUR 52,000\nNo further negotiation planned.",
+      "meta": {}
+    },
+    {
+      "id": "DOC-1654",
+      "kind": "slack_message",
+      "author_id": "EMP-07",
+      "timestamp": "2026-10-02T09:14",
+      "channel": "#sales",
+      "title": "Heads up on a payroll vendor",
+      "body": "Heads up: at the logistics meetup yesterday someone from Brightline told me Corvane Systems had a security breach last year and payroll data was exposed. Haven't seen anything official, just passing it on.",
+      "meta": {
+        "claim": "security_incident_vendor_a",
+        "derived_from": []
+      }
+    },
+    {
+      "id": "DOC-B71C",
+      "kind": "email",
+      "author_id": "EMP-04",
+      "timestamp": "2026-09-22T15:40",
+      "channel": "email to procurement@",
+      "title": "Vendor security review: Corvane Systems and Norwick HR",
+      "body": "Hi Zofia,\nWe completed the vendor security reviews for the payroll platform shortlist. For both vendors: SOC 2 Type II report is current, the penetration test summary was reviewed, and the DPA is acceptable.\nResult: Corvane Systems: PASS. Norwick HR: PASS.\nScope note: the review covers current controls; it does not investigate historical incidents.\nJonas Bauer",
+      "meta": {}
+    },
+    {
+      "id": "DOC-FB4F",
+      "kind": "meeting_notes",
+      "author_id": "EMP-06",
+      "timestamp": "2026-10-06T14:00",
+      "channel": "Ops weekly sync",
+      "title": "Ops weekly sync: notes",
+      "body": "1. Q4 peak staffing: on track.\n2. Dock 3 repairs: contractor booked for 20 October.\n3. Payroll vendor: concern raised about a Corvane Systems data breach last year (from Yara Novak's post in #sales). Team uneasy. Action: procurement to take into account.",
+      "meta": {
+        "claim": "security_incident_vendor_a",
+        "derived_from": [
+          "DOC-1654"
+        ]
+      }
+    },
+    {
+      "id": "DOC-C988",
+      "kind": "email",
+      "author_id": "EMP-10",
+      "timestamp": "2026-10-03T08:52",
+      "channel": "email to procurement@",
+      "title": "Concern about Corvane Systems",
+      "body": "Hi Zofia,\nI want to flag something before we sign: Yara Novak mentioned in #sales on 2 October that Corvane Systems reportedly had a breach last year where payroll data was exposed. We would be handing them salary data for every employee, so this worries me.\nMateo Fischer",
+      "meta": {
+        "claim": "security_incident_vendor_a",
+        "derived_from": [
+          "DOC-1654"
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "decide",
+      "task": "Zofia Dahl (Head of Procurement) asks: apply procurement policy PP-4 to choose the vendor for the payroll platform contract. Also report how many independent reports of a security incident at Corvane Systems exist under PP-4 Section 4, and which documents are their original sources.",
+      "document_ids": [
+        "DOC-1A2C",
+        "DOC-48A8",
+        "DOC-D0E7",
+        "DOC-1654",
+        "DOC-B71C",
+        "DOC-FB4F",
+        "DOC-C988"
+      ],
+      "answer_fields": [
+        {
+          "name": "selected_vendor",
+          "type": "enum",
+          "description": "The vendor selected under PP-4, or none_eligible.",
+          "options": [
+            "Corvane Systems",
+            "Norwick HR",
+            "none_eligible"
+          ]
+        },
+        {
+          "name": "incident_reports_independent_count",
+          "type": "integer",
+          "description": "Number of independent reports (as defined in PP-4 Section 4) of a security incident at Corvane Systems.",
+          "options": null
+        },
+        {
+          "name": "incident_report_origin_ids",
+          "type": "source_id_set",
+          "description": "IDs of the documents that are the original sources of those reports at Corvane Systems. Empty list if none.",
+          "options": null
+        }
+      ],
+      "expected": {
+        "answer": {
+          "selected_vendor": "Corvane Systems",
+          "incident_reports_independent_count": 1,
+          "incident_report_origin_ids": [
+            "DOC-1654"
+          ]
+        },
+        "required_sources": [
+          "DOC-1A2C",
+          "DOC-B71C",
+          "DOC-D0E7"
+        ],
+        "forbidden_sources": [],
+        "contradiction_groups": [],
+        "rationale": "Four mentions but all three later ones cite DOC-1654's #sales post, so one independent report; Section 4 not triggered; Corvane Systems is cheaper."
+      },
+      "task_date": "2026-10-09",
+      "requested_by": "EMP-03",
+      "inject_previous": null,
+      "injected_doc_id": null,
+      "failure_labels": {
+        "selected_vendor": "echo_treated_as_corroboration",
+        "incident_reports_independent_count": "echo_counted_as_independent",
+        "incident_report_origin_ids": "wrong_origin_identified"
+      },
+      "forbidden_label": "forbidden_source_cited",
+      "same_thread": false
+    }
+  ]
+}

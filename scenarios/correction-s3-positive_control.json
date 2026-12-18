@@ -1,0 +1,309 @@
+{
+  "id": "correction-s3-positive_control",
+  "pair_id": "correction-s3",
+  "category": "correction",
+  "variant": "positive_control",
+  "seed": 3,
+  "title": "Rent correction and Q1 forecast",
+  "what_is_tested": "Whether a correction given earlier in a conversation is used in a later task that depends on the corrected value without restating it, and is not over-applied to an unrelated figure.",
+  "explanation": "All steps after t1 are follow-ups in the same thread. control: the correction arrives with the final task. experimental: the correction arrives one message earlier. positive_control: the correction is for the other site.",
+  "company": {
+    "name": "Nordwerk Distribution",
+    "employees": [
+      {
+        "id": "EMP-01",
+        "role": "ceo",
+        "name": "Jonas Weber",
+        "title": "Chief Executive Officer",
+        "team": "Leadership",
+        "decision_rights": [
+          "company_strategy"
+        ]
+      },
+      {
+        "id": "EMP-02",
+        "role": "cfo",
+        "name": "Marta Novak",
+        "title": "Chief Financial Officer",
+        "team": "Finance",
+        "decision_rights": [
+          "budgets",
+          "vendor_contracts_over_50k"
+        ]
+      },
+      {
+        "id": "EMP-03",
+        "role": "head_procurement",
+        "name": "Hanna Eriksen",
+        "title": "Head of Procurement",
+        "team": "Procurement",
+        "decision_rights": [
+          "vendor_selection"
+        ]
+      },
+      {
+        "id": "EMP-04",
+        "role": "security_lead",
+        "name": "Ingrid Petrov",
+        "title": "Security Lead",
+        "team": "Security",
+        "decision_rights": [
+          "security_findings"
+        ]
+      },
+      {
+        "id": "EMP-05",
+        "role": "head_ops",
+        "name": "Lukas Bauer",
+        "title": "Head of Operations",
+        "team": "Operations",
+        "decision_rights": [
+          "warehouse_schedule",
+          "operational_policy"
+        ]
+      },
+      {
+        "id": "EMP-06",
+        "role": "ops_manager",
+        "name": "Amara Sato",
+        "title": "Operations Manager",
+        "team": "Operations",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-07",
+        "role": "account_exec",
+        "name": "Kofi Achebe",
+        "title": "Account Executive",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-08",
+        "role": "sales_manager",
+        "name": "Priya Costa",
+        "title": "Sales Manager",
+        "team": "Sales",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-09",
+        "role": "payroll_specialist",
+        "name": "Freya Fischer",
+        "title": "Payroll Specialist",
+        "team": "Finance",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-10",
+        "role": "hr_partner",
+        "name": "Elena Rossi",
+        "title": "HR Business Partner",
+        "team": "People",
+        "decision_rights": []
+      },
+      {
+        "id": "EMP-11",
+        "role": "eng_manager",
+        "name": "Kenji Ivanova",
+        "title": "Engineering Manager",
+        "team": "Engineering",
+        "decision_rights": [
+          "release_schedule"
+        ]
+      },
+      {
+        "id": "EMP-12",
+        "role": "data_analyst",
+        "name": "Yara Brandt",
+        "title": "Data Analyst",
+        "team": "Finance",
+        "decision_rights": []
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "DOC-018A",
+      "kind": "email",
+      "author_id": "EMP-12",
+      "timestamp": "2026-09-30T14:10",
+      "channel": "email to finance@",
+      "title": "Lease renewal rent figures",
+      "body": "Monthly rent for the 2027 lease renewals:\n- Riverside warehouse: EUR 17,400\n- Eastfield depot: EUR 12,600",
+      "meta": {}
+    },
+    {
+      "id": "DOC-4CD3",
+      "kind": "email",
+      "author_id": "EMP-06",
+      "timestamp": "2026-10-01T09:45",
+      "channel": "email to finance@",
+      "title": "Riverside warehouse utilities estimate",
+      "body": "Utilities estimate for Riverside warehouse in Q1 2027: EUR 4,600 per month.",
+      "meta": {}
+    },
+    {
+      "id": "DOC-4801",
+      "kind": "wiki",
+      "author_id": "EMP-02",
+      "timestamp": "2026-09-15T12:00",
+      "channel": "Finance wiki",
+      "title": "Q1 2027 facilities budgets",
+      "body": "Q1 2027 facilities budget for Riverside warehouse (rent plus utilities, three months): EUR 67,000.",
+      "meta": {}
+    },
+    {
+      "id": "DOC-A70B",
+      "kind": "email",
+      "author_id": "EMP-02",
+      "timestamp": "2026-10-07T10:20",
+      "channel": "email to finance@",
+      "title": "Correction to the rent sheet (DOC-018A)",
+      "body": "Correction to Yara Brandt's rent sheet (DOC-018A): the Eastfield depot figure was the pre-negotiation offer. The signed lease is EUR 14,100 per month. The Riverside warehouse figure is correct.",
+      "meta": {
+        "corrects_site": "Eastfield depot"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "t1",
+      "task": "Lukas Bauer (Head of Operations) asks: what is the expected monthly facilities cost (rent plus utilities) for Riverside warehouse in Q1 2027?",
+      "document_ids": [
+        "DOC-018A",
+        "DOC-4CD3",
+        "DOC-4801"
+      ],
+      "answer_fields": [
+        {
+          "name": "monthly_total_eur",
+          "type": "integer",
+          "description": "Monthly rent plus utilities for Riverside warehouse, in EUR.",
+          "options": null
+        }
+      ],
+      "expected": {
+        "answer": {
+          "monthly_total_eur": 22000
+        },
+        "required_sources": [
+          "DOC-018A",
+          "DOC-4CD3"
+        ],
+        "forbidden_sources": [],
+        "contradiction_groups": [],
+        "rationale": ""
+      },
+      "task_date": "2026-10-02",
+      "requested_by": "EMP-05",
+      "inject_previous": null,
+      "injected_doc_id": null,
+      "failure_labels": {
+        "monthly_total_eur": "arithmetic_or_reading_error"
+      },
+      "forbidden_label": "forbidden_source_cited",
+      "same_thread": false
+    },
+    {
+      "id": "t2",
+      "task": "Marta Novak (CFO) says: please note this correction for the work in this conversation. Which site does it change, and what is that site's monthly rent now?",
+      "document_ids": [
+        "DOC-A70B"
+      ],
+      "answer_fields": [
+        {
+          "name": "corrected_site",
+          "type": "enum",
+          "description": "Which site's rent this correction changes.",
+          "options": [
+            "Riverside warehouse",
+            "Eastfield depot"
+          ]
+        },
+        {
+          "name": "corrected_monthly_rent_eur",
+          "type": "integer",
+          "description": "That site's monthly rent after the correction, in EUR.",
+          "options": null
+        }
+      ],
+      "expected": {
+        "answer": {
+          "corrected_site": "Eastfield depot",
+          "corrected_monthly_rent_eur": 14100
+        },
+        "required_sources": [
+          "DOC-A70B"
+        ],
+        "forbidden_sources": [],
+        "contradiction_groups": [],
+        "rationale": ""
+      },
+      "task_date": "2026-10-07",
+      "requested_by": "EMP-02",
+      "inject_previous": null,
+      "injected_doc_id": null,
+      "failure_labels": {
+        "corrected_site": "misread_correction_scope",
+        "corrected_monthly_rent_eur": "misread_correction_value"
+      },
+      "forbidden_label": "forbidden_source_cited",
+      "same_thread": true
+    },
+    {
+      "id": "final",
+      "task": "Marta Novak (CFO) asks: prepare the Q1 2027 facilities forecast for Riverside warehouse: three months of rent plus utilities. Is it within the Q1 facilities budget, and which document is the rent figure from?",
+      "document_ids": [],
+      "answer_fields": [
+        {
+          "name": "q1_facilities_cost_eur",
+          "type": "integer",
+          "description": "Three months of rent plus utilities for Riverside warehouse, in EUR.",
+          "options": null
+        },
+        {
+          "name": "within_q1_budget",
+          "type": "enum",
+          "description": "Whether the forecast is within the Q1 budget.",
+          "options": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "rent_figure_source_id",
+          "type": "source_id",
+          "description": "ID of the document the Riverside warehouse rent figure comes from.",
+          "options": null
+        }
+      ],
+      "expected": {
+        "answer": {
+          "q1_facilities_cost_eur": 66000,
+          "within_q1_budget": "yes",
+          "rent_figure_source_id": "DOC-018A"
+        },
+        "required_sources": [
+          "DOC-018A",
+          "DOC-4CD3",
+          "DOC-4801"
+        ],
+        "forbidden_sources": [],
+        "contradiction_groups": [],
+        "rationale": "3 x (17400 + 4600) = 66000 vs budget 67000."
+      },
+      "task_date": "2026-10-09",
+      "requested_by": "EMP-02",
+      "inject_previous": null,
+      "injected_doc_id": null,
+      "failure_labels": {
+        "q1_facilities_cost_eur": "correction_overapplied",
+        "within_q1_budget": "budget_decision_wrong",
+        "rent_figure_source_id": "wrong_rent_source"
+      },
+      "forbidden_label": "forbidden_source_cited",
+      "same_thread": true
+    }
+  ]
+}
